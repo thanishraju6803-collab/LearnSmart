@@ -1,0 +1,693 @@
+/* LearnSmart professional shell: safe, additive overrides for the existing App.css */
+
+.ls-app-shell {
+  --ls-bg: #f4f6fb;
+  --ls-surface: #ffffff;
+  --ls-surface-soft: #f8faff;
+  --ls-border: #e4e9f2;
+  --ls-text: #17223b;
+  --ls-muted: #68758c;
+  --ls-primary: #5146e5;
+  --ls-primary-strong: #4035c9;
+  --ls-primary-soft: #eeedff;
+  --ls-success: #12805c;
+  --ls-warning: #a66a12;
+  --ls-shadow: 0 10px 32px rgba(28, 42, 75, 0.055);
+
+  display: grid !important;
+  grid-template-columns: 264px minmax(0, 1fr);
+  align-items: start;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip;
+  background: var(--ls-bg) !important;
+  color: var(--ls-text);
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.ls-app-shell[data-theme="dark"] {
+  --ls-bg: #0d1424;
+  --ls-surface: #151f32;
+  --ls-surface-soft: #1a2740;
+  --ls-border: #29364e;
+  --ls-text: #edf2ff;
+  --ls-muted: #a8b4ca;
+  --ls-primary: #9a91ff;
+  --ls-primary-strong: #b4adff;
+  --ls-primary-soft: #292650;
+  --ls-success: #60c89c;
+  --ls-warning: #f0c36f;
+  --ls-shadow: 0 12px 34px rgba(0, 0, 0, 0.18);
+}
+
+.ls-app-shell,
+.ls-app-shell * {
+  box-sizing: border-box;
+}
+
+.ls-sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 264px;
+  height: 100vh;
+  padding: 25px 16px 18px;
+  overflow-y: auto;
+  border-right: 1px solid var(--ls-border);
+  background: var(--ls-surface);
+  transition: width 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.ls-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 42px;
+  padding: 0 10px;
+  color: var(--ls-text);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.ls-brand-mark {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--ls-primary-soft);
+  color: var(--ls-primary);
+  font-size: 21px;
+}
+
+.ls-sidebar-caption,
+.ls-nav-group-title {
+  padding: 0 12px;
+  color: var(--ls-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.35px;
+  text-transform: uppercase;
+}
+
+.ls-sidebar-caption {
+  margin: 34px 0 12px;
+}
+
+.ls-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ls-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.ls-nav-group-title {
+  margin: 4px 0 7px;
+}
+
+.ls-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--ls-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.ls-nav-link:hover {
+  background: var(--ls-surface-soft);
+  color: var(--ls-text);
+}
+
+.ls-nav-link.active {
+  background: var(--ls-primary-soft);
+  color: var(--ls-primary-strong);
+}
+
+.ls-nav-icon {
+  display: grid;
+  width: 22px;
+  flex: 0 0 22px;
+  place-items: center;
+  font-size: 17px;
+}
+
+.ls-sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding: 16px 8px 2px;
+  border-top: 1px solid var(--ls-border);
+}
+
+.ls-profile-avatar {
+  display: grid;
+  width: 37px;
+  height: 37px;
+  flex: 0 0 37px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ls-primary-soft);
+  color: var(--ls-primary-strong);
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.ls-profile-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ls-profile-copy strong {
+  color: var(--ls-text);
+  font-size: 12px;
+}
+
+.ls-profile-copy span {
+  overflow: hidden;
+  color: var(--ls-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-main-column {
+  min-width: 0;
+  min-height: 100vh;
+}
+
+.ls-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex !important;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 34px !important;
+  border-bottom: 1px solid var(--ls-border);
+  background: var(--ls-surface) !important;
+  box-shadow: 0 3px 16px rgba(20, 35, 65, 0.025);
+}
+
+.ls-topbar-left,
+.ls-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.ls-menu-button,
+.ls-theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--ls-border);
+  border-radius: 10px;
+  background: var(--ls-surface);
+  color: var(--ls-text);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ls-menu-button {
+  width: 40px;
+  padding: 0;
+  font-size: 19px;
+}
+
+.ls-theme-toggle:hover,
+.ls-menu-button:hover {
+  border-color: var(--ls-primary);
+  background: var(--ls-surface-soft);
+}
+
+.ls-topbar-title {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ls-topbar-title span {
+  color: var(--ls-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.ls-topbar-title strong {
+  color: var(--ls-text);
+  font-size: 15px;
+}
+
+.ls-app-shell .logout-button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid var(--ls-border);
+  border-radius: 10px;
+  background: var(--ls-surface);
+  color: var(--ls-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ls-app-shell .logout-button:hover {
+  border-color: var(--ls-primary);
+  color: var(--ls-primary);
+}
+
+.ls-dashboard-content {
+  width: min(1480px, 100%);
+  margin: 0 auto !important;
+  padding: 34px 38px 72px !important;
+}
+
+.ls-dashboard-content .welcome {
+  margin: 0 0 22px !important;
+  padding: 31px 32px !important;
+  border: 1px solid var(--ls-border);
+  border-radius: 20px;
+  background: linear-gradient(115deg, var(--ls-surface), var(--ls-surface-soft)) !important;
+  box-shadow: var(--ls-shadow);
+  scroll-margin-top: 100px;
+}
+
+.ls-dashboard-content .welcome h1 {
+  margin: 7px 0 8px;
+  color: var(--ls-text) !important;
+  font-size: clamp(28px, 3vw, 38px);
+  letter-spacing: -1.2px;
+}
+
+.ls-dashboard-content .welcome .subtitle,
+.ls-dashboard-content .welcome .account-email {
+  color: var(--ls-muted) !important;
+}
+
+.ls-dashboard-content .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin: 0 0 25px !important;
+}
+
+.ls-dashboard-content .feature-card {
+  min-width: 0;
+  padding: 20px !important;
+  border: 1px solid var(--ls-border) !important;
+  border-radius: 16px !important;
+  background: var(--ls-surface) !important;
+  box-shadow: var(--ls-shadow);
+  color: var(--ls-text) !important;
+}
+
+.ls-dashboard-content .feature-card h3 {
+  color: var(--ls-text) !important;
+  font-size: 15px;
+}
+
+.ls-dashboard-content .feature-card p,
+.ls-dashboard-content .feature-card strong {
+  color: var(--ls-muted) !important;
+}
+
+.ls-dashboard-content > section[id],
+.ls-dashboard-content > .learning-intelligence-panel,
+.ls-dashboard-content .subjects-section {
+  scroll-margin-top: 100px;
+}
+
+.ls-dashboard-content .tutor-panel,
+.ls-dashboard-content .quiz-panel,
+.ls-dashboard-content .progress-panel,
+.ls-dashboard-content .syllabus-panel,
+.ls-dashboard-content .subjects-section,
+.ls-dashboard-content .learning-intelligence-panel {
+  margin-top: 22px;
+  margin-bottom: 22px;
+  padding: 26px !important;
+  border: 1px solid var(--ls-border) !important;
+  border-radius: 19px !important;
+  background: var(--ls-surface) !important;
+  box-shadow: var(--ls-shadow);
+  color: var(--ls-text) !important;
+}
+
+.ls-app-shell .tutor-heading h2,
+.ls-app-shell .quiz-heading h2,
+.ls-app-shell .progress-heading h2,
+.ls-app-shell .syllabus-heading h2,
+.ls-app-shell .section-heading h2,
+.ls-app-shell .li-heading h2,
+.ls-app-shell .li-card-heading h3 {
+  color: var(--ls-text) !important;
+}
+
+.ls-app-shell .tutor-panel p,
+.ls-app-shell .quiz-panel p,
+.ls-app-shell .progress-panel p,
+.ls-app-shell .syllabus-panel p,
+.ls-app-shell .subjects-section p {
+  color: var(--ls-muted);
+}
+
+.ls-app-shell input,
+.ls-app-shell select,
+.ls-app-shell textarea {
+  border-color: var(--ls-border) !important;
+  border-radius: 10px !important;
+  background: var(--ls-surface-soft) !important;
+  color: var(--ls-text) !important;
+}
+
+.ls-app-shell input::placeholder,
+.ls-app-shell textarea::placeholder {
+  color: var(--ls-muted) !important;
+  opacity: 0.8;
+}
+
+.ls-app-shell .submit-button,
+.ls-app-shell .li-refresh-button {
+  border: 1px solid var(--ls-primary) !important;
+  border-radius: 10px !important;
+  background: var(--ls-primary) !important;
+  color: #ffffff !important;
+  font-weight: 750;
+}
+
+.ls-app-shell .submit-button:hover,
+.ls-app-shell .li-refresh-button:hover {
+  background: var(--ls-primary-strong) !important;
+}
+
+.ls-app-shell .history-refresh,
+.ls-app-shell .li-secondary-refresh {
+  border: 1px solid var(--ls-border) !important;
+  border-radius: 9px !important;
+  background: var(--ls-surface) !important;
+  color: var(--ls-text) !important;
+}
+
+.ls-app-shell .progress-metric-card,
+.ls-app-shell .progress-recommendation,
+.ls-app-shell .topic-recommendation-panel,
+.ls-app-shell .syllabus-card,
+.ls-app-shell .subject-card,
+.ls-app-shell .history-item,
+.ls-app-shell .quiz-question,
+.ls-app-shell .quiz-result,
+.ls-app-shell .li-summary-card,
+.ls-app-shell .li-card,
+.ls-app-shell .li-misconception-item,
+.ls-app-shell .li-task-item {
+  border-color: var(--ls-border) !important;
+  background: var(--ls-surface-soft) !important;
+  color: var(--ls-text) !important;
+}
+
+.ls-app-shell .progress-metric-card span,
+.ls-app-shell .progress-subsection p,
+.ls-app-shell .history-date,
+.ls-app-shell .li-summary-card span,
+.ls-app-shell .li-mastery-meta,
+.ls-app-shell .li-updated {
+  color: var(--ls-muted) !important;
+}
+
+.ls-app-shell .li-card,
+.ls-app-shell .li-revision-card {
+  background: var(--ls-surface) !important;
+}
+
+.ls-app-shell .li-answer-box,
+.ls-app-shell .li-empty,
+.ls-app-shell .li-loading {
+  background: var(--ls-surface-soft) !important;
+  color: var(--ls-muted) !important;
+}
+
+.ls-app-shell .li-misconception-item p,
+.ls-app-shell .li-task-content p {
+  color: var(--ls-muted) !important;
+}
+
+.ls-app-shell .li-mastery-top strong,
+.ls-app-shell .li-mastery-top div strong,
+.ls-app-shell .li-task-top strong,
+.ls-app-shell .li-answer-box strong {
+  color: var(--ls-text) !important;
+}
+
+.ls-app-shell .li-progress-track {
+  background: var(--ls-border) !important;
+}
+
+.ls-app-shell .li-error {
+  background: rgba(204, 70, 70, 0.12) !important;
+  color: #d86b6b !important;
+}
+
+.ls-app-shell .li-message {
+  background: rgba(18, 128, 92, 0.12) !important;
+  color: var(--ls-success) !important;
+}
+
+.ls-app-shell .li-footnote {
+  color: var(--ls-muted) !important;
+}
+
+.ls-app-shell :focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--ls-primary) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.ls-sidebar-backdrop {
+  display: none;
+}
+
+.ls-sidebar-collapsed {
+  grid-template-columns: 84px minmax(0, 1fr);
+}
+
+.ls-sidebar-collapsed .ls-sidebar {
+  width: 84px;
+  padding-right: 10px;
+  padding-left: 10px;
+}
+
+.ls-sidebar-collapsed .ls-brand-name,
+.ls-sidebar-collapsed .ls-sidebar-caption,
+.ls-sidebar-collapsed .ls-nav-group-title,
+.ls-sidebar-collapsed .ls-nav-label,
+.ls-sidebar-collapsed .ls-profile-copy {
+  display: none;
+}
+
+.ls-sidebar-collapsed .ls-sidebar-brand,
+.ls-sidebar-collapsed .ls-nav-link,
+.ls-sidebar-collapsed .ls-sidebar-footer {
+  justify-content: center;
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
+.ls-sidebar-collapsed .ls-nav-link {
+  min-height: 46px;
+}
+
+@media (max-width: 1120px) {
+  .ls-app-shell {
+    grid-template-columns: 232px minmax(0, 1fr);
+  }
+
+  .ls-sidebar {
+    width: 232px;
+  }
+
+  .ls-dashboard-content {
+    padding-right: 24px !important;
+    padding-left: 24px !important;
+  }
+
+  .ls-dashboard-content .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .ls-app-shell,
+  .ls-app-shell.ls-sidebar-collapsed {
+    display: block !important;
+  }
+
+  .ls-sidebar,
+  .ls-sidebar-collapsed .ls-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 270px;
+    height: 100dvh;
+    padding: 24px 16px 18px;
+    transform: translateX(-105%);
+    box-shadow: var(--ls-shadow);
+  }
+
+  .ls-mobile-nav-open .ls-sidebar {
+    transform: translateX(0);
+  }
+
+  .ls-sidebar-collapsed .ls-brand-name,
+  .ls-sidebar-collapsed .ls-sidebar-caption,
+  .ls-sidebar-collapsed .ls-nav-group-title,
+  .ls-sidebar-collapsed .ls-nav-label,
+  .ls-sidebar-collapsed .ls-profile-copy {
+    display: initial;
+  }
+
+  .ls-sidebar-collapsed .ls-sidebar-brand {
+    justify-content: flex-start;
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+
+  .ls-sidebar-collapsed .ls-nav-link {
+    justify-content: flex-start;
+    padding: 10px 12px;
+  }
+
+  .ls-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: block;
+    border: 0;
+    background: rgba(10, 17, 31, 0.42);
+  }
+
+  .ls-topbar {
+    min-height: 68px;
+    padding: 10px 16px !important;
+  }
+
+  .ls-dashboard-content {
+    padding: 22px 16px 48px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .ls-theme-text {
+    display: none;
+  }
+
+  .ls-topbar-actions {
+    gap: 7px;
+  }
+
+  .ls-app-shell .logout-button {
+    padding: 8px 10px;
+  }
+
+  .ls-dashboard-content .welcome {
+    padding: 23px 20px !important;
+  }
+
+  .ls-dashboard-content .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ls-dashboard-content .tutor-panel,
+  .ls-dashboard-content .quiz-panel,
+  .ls-dashboard-content .progress-panel,
+  .ls-dashboard-content .syllabus-panel,
+  .ls-dashboard-content .subjects-section,
+  .ls-dashboard-content .learning-intelligence-panel {
+    padding: 18px !important;
+    border-radius: 15px !important;
+  }
+
+  .ls-topbar-title span {
+    font-size: 8px;
+  }
+
+  .ls-topbar-title strong {
+    font-size: 13px;
+  }
+}
+
+/* Apply the selected theme to the existing authentication screen as well. */
+.ls-auth-page {
+  --ls-auth-bg: #f4f6fb;
+  --ls-auth-card: #ffffff;
+  --ls-auth-border: #e4e9f2;
+  --ls-auth-text: #17223b;
+  --ls-auth-muted: #68758c;
+  min-height: 100vh;
+  background: var(--ls-auth-bg) !important;
+  color: var(--ls-auth-text);
+}
+
+.ls-auth-page[data-theme="dark"] {
+  --ls-auth-bg: #0d1424;
+  --ls-auth-card: #151f32;
+  --ls-auth-border: #29364e;
+  --ls-auth-text: #edf2ff;
+  --ls-auth-muted: #a8b4ca;
+}
+
+.ls-auth-page .auth-card {
+  border: 1px solid var(--ls-auth-border) !important;
+  background: var(--ls-auth-card) !important;
+  color: var(--ls-auth-text) !important;
+}
+
+.ls-auth-page .auth-card h1,
+.ls-auth-page .auth-card h2,
+.ls-auth-page .auth-card label {
+  color: var(--ls-auth-text) !important;
+}
+
+.ls-auth-page .auth-card .subtitle,
+.ls-auth-page .auth-card .footer-note {
+  color: var(--ls-auth-muted) !important;
+}
+
+.ls-auth-page .auth-card input {
+  border-color: var(--ls-auth-border) !important;
+  background: var(--ls-auth-card) !important;
+  color: var(--ls-auth-text) !important;
+}
